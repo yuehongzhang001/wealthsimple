@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Wealthsimple Profit Parser</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <main class="app">
+      <header class="hero">
+        <p class="eyebrow">Wealthsimple Activity</p>
+        <h1>当前持仓与历史利润</h1>
+        <p class="description">自动读取 Activity 与 Holdings，并按股票汇总当前持仓和历史利润。</p>
+      </header>
+
+      <section class="controls">
+        <div class="filter-tools">
+          <input id="symbolInput" class="symbol-input" type="text" placeholder="输入股票代码，如 BABX" />
+          <button id="filterButton" class="secondary-button">一键筛选 Completed</button>
+        </div>
+        <button id="analyzeButton" class="analyze-button">开始解析</button>
+        <label class="toggle">
+          <input id="includeQuantityToggle" type="checkbox" />
+          <span>解析 share 数量（较慢）</span>
+        </label>
+        <button id="copyButton" class="secondary-button hidden">复制结果与日志</button>
+        <p id="statusText" class="status">请先打开 Wealthsimple 的 Activity 页面。</p>
+      </section>
+
+      <section id="summaryCard" class="summary hidden">
+        <div class="summary-item">
+          <span class="label">股票数</span>
+          <strong id="symbolCount">0</strong>
+        </div>
+        <div class="summary-item">
+          <span class="label">交易数</span>
+          <strong id="tradeCount">0</strong>
+        </div>
+      </section>
+
+      <section id="results" class="results hidden"></section>
+
+      <section id="logSection" class="log-section hidden">
+        <div class="log-header">
+          <h2>调试日志</h2>
+          <span id="logMeta" class="log-meta"></span>
+        </div>
+        <textarea id="logOutput" class="log-output" readonly></textarea>
+      </section>
+    </main>
+
+    <template id="resultTemplate">
+      <article class="card">
+        <div class="card-header">
+          <h2 class="symbol"></h2>
+          <span class="trade-count"></span>
+        </div>
+        <div class="metrics">
+          <div class="metric">
+            <span class="label">历史利润</span>
+            <strong class="historical-profit"></strong>
+          </div>
+          <div class="metric">
+            <span class="label">当前持仓</span>
+            <strong class="holding-value"></strong>
+          </div>
+          <div class="metric">
+            <span class="label">累计买入额</span>
+            <strong class="buy-amount"></strong>
+          </div>
+          <div class="metric">
+            <span class="label">累计卖出额</span>
+            <strong class="sell-amount"></strong>
+          </div>
+        </div>
+        <p class="note"></p>
+      </article>
+    </template>
+
+    <script src="popup.js"></script>
+  </body>
+</html>

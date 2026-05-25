@@ -1,0 +1,30 @@
+{
+  "manifest_version": 3,
+  "name": "Wealthsimple Profit Parser",
+  "version": "0.1.0",
+  "description": "Parse Wealthsimple activity history to calculate per-symbol net profit and final holdings.",
+  "permissions": [
+    "tabs",
+    "scripting",
+    "storage"
+  ],
+  "host_permissions": [
+    "https://my.wealthsimple.com/*"
+  ],
+  "action": {
+    "default_title": "Wealthsimple Profit Parser",
+    "default_popup": "popup.html"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://my.wealthsimple.com/app/activity*",
+        "https://my.wealthsimple.com/app/holdings-dashboard*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ]
+}

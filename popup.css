@@ -1,0 +1,261 @@
+:root {
+  color-scheme: light;
+  font-family: "SF Pro Display", "PingFang SC", "Hiragino Sans GB", sans-serif;
+  background:
+    radial-gradient(circle at top left, rgba(25, 135, 84, 0.16), transparent 42%),
+    linear-gradient(180deg, #f7fbf8 0%, #eef4ef 100%);
+  color: #123126;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  width: 420px;
+  min-height: 540px;
+}
+
+.app {
+  padding: 18px;
+}
+
+.hero {
+  padding: 18px;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.78);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 16px 40px rgba(18, 49, 38, 0.08);
+}
+
+.eyebrow {
+  margin: 0 0 6px;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #2d7a58;
+}
+
+h1 {
+  margin: 0 0 8px;
+  font-size: 24px;
+  line-height: 1.1;
+}
+
+.description {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.5;
+  color: #476658;
+}
+
+.controls {
+  margin-top: 14px;
+}
+
+.filter-tools {
+  display: grid;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.symbol-input {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid rgba(12, 95, 67, 0.16);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.9);
+  color: #123126;
+  font-size: 14px;
+}
+
+.symbol-input::placeholder {
+  color: #6b8579;
+}
+
+.toggle {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 4px 2px 10px;
+  font-size: 13px;
+  color: #345446;
+}
+
+.toggle input {
+  width: 16px;
+  height: 16px;
+  accent-color: #0c5f43;
+}
+
+.analyze-button {
+  margin-bottom: 10px;
+  width: 100%;
+  border: 0;
+  border-radius: 16px;
+  padding: 14px 16px;
+  background: linear-gradient(135deg, #1f8f61 0%, #0c5f43 100%);
+  color: #fff;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 14px 30px rgba(15, 96, 66, 0.26);
+}
+
+.secondary-button {
+  width: 100%;
+  border: 1px solid rgba(12, 95, 67, 0.18);
+  border-radius: 16px;
+  padding: 12px 16px;
+  background: rgba(255, 255, 255, 0.88);
+  color: #0c5f43;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.analyze-button:disabled {
+  opacity: 0.68;
+  cursor: progress;
+}
+
+.status {
+  margin: 10px 2px 0;
+  font-size: 12px;
+  line-height: 1.5;
+  color: #4f675c;
+}
+
+.summary {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.summary-item,
+.card {
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.82);
+  box-shadow: 0 12px 32px rgba(18, 49, 38, 0.08);
+}
+
+.summary-item {
+  padding: 14px;
+}
+
+.label {
+  display: block;
+  font-size: 12px;
+  color: #587164;
+}
+
+.summary-item strong {
+  display: block;
+  margin-top: 8px;
+  font-size: 24px;
+}
+
+.results {
+  display: grid;
+  gap: 12px;
+  margin-top: 14px;
+}
+
+.log-section {
+  margin-top: 14px;
+  padding: 16px;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.82);
+  box-shadow: 0 12px 32px rgba(18, 49, 38, 0.08);
+}
+
+.log-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.log-header h2 {
+  margin: 0;
+  font-size: 16px;
+}
+
+.log-meta {
+  font-size: 12px;
+  color: #587164;
+}
+
+.log-output {
+  width: 100%;
+  min-height: 220px;
+  margin-top: 12px;
+  padding: 12px;
+  border: 1px solid rgba(12, 95, 67, 0.12);
+  border-radius: 12px;
+  background: #f5faf6;
+  color: #16392c;
+  font: 12px/1.45 "SFMono-Regular", "Menlo", "Consolas", monospace;
+  resize: vertical;
+}
+
+.card {
+  padding: 16px;
+}
+
+.card-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.symbol {
+  margin: 0;
+  font-size: 22px;
+}
+
+.trade-count {
+  font-size: 12px;
+  color: #587164;
+}
+
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.metric {
+  padding: 12px;
+  border-radius: 14px;
+  background: #f5faf6;
+}
+
+.metric strong {
+  display: block;
+  margin-top: 8px;
+  font-size: 16px;
+}
+
+.note {
+  margin: 12px 0 0;
+  font-size: 12px;
+  line-height: 1.4;
+  color: #6a8075;
+}
+
+.positive {
+  color: #0f7b4d;
+}
+
+.negative {
+  color: #b13c31;
+}
+
+.hidden {
+  display: none;
+}
